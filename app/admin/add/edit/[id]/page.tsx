@@ -72,12 +72,14 @@ export default function EditProductPage() {
 
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault()
+    const priceNum = Number(price)
+    if (!Number.isFinite(priceNum) || priceNum <= 0) return alert('กรุณาใส่ราคาที่มากกว่า 0')
     setUpdating(true)
-    
+
     const { error } = await supabase.from('products')
       .update({ 
         name, 
-        price: Number(price), 
+        price: priceNum,
         size,
         category: category.toLowerCase(), // 🌟 บังคับบันทึกเป็นตัวพิมพ์เล็กเสมอ
         description,
@@ -88,6 +90,8 @@ export default function EditProductPage() {
     if (!error) {
       alert('อัปเดตข้อมูลสินค้าเรียบร้อย!')
       router.push('/admin/add/dashboard')
+    } else {
+      alert('อัปเดตไม่สำเร็จ: ' + error.message)
     }
     setUpdating(false)
   }

@@ -57,6 +57,8 @@ export default function AddProduct() {
     e.preventDefault()
     
     if (imageUrls.length === 0) return alert('กรุณาเพิ่มรูปภาพอย่างน้อย 1 รูป')
+    const priceNum = Number(price)
+    if (!Number.isFinite(priceNum) || priceNum <= 0) return alert('กรุณาใส่ราคาที่มากกว่า 0')
     
     setLoading(true)
 
@@ -65,7 +67,7 @@ export default function AddProduct() {
         .from('products')
         .insert([{
           name,
-          price: Number(price),
+          price: priceNum,
           size,
           category: category.toLowerCase(),
           description,

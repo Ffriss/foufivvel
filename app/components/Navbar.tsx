@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabase'
 import Link from 'next/link'
 import { Search, ShoppingBag, User, Package, AlertCircle } from 'lucide-react' 
@@ -12,6 +12,8 @@ export default function Navbar() {
   const [userId, setUserId] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [hasNewTracking, setHasNewTracking] = useState(false)
+  // เพิ่มทุกครั้งที่ผู้ใช้กดดูออเดอร์ ใช้ทิ้งผลเช็คเลขพัสดุที่ค้างอยู่
+  const viewedVersion = useRef(0)
   const { cart } = useCart() 
   const router = useRouter()
 
@@ -70,11 +72,15 @@ export default function Navbar() {
 
   // ฟังก์ชันเช็คสถานะตอนโหลดหน้า/รีเฟรช
   const checkTrackingStatus = async (uid: string) => {
+    const version = viewedVersion.current
     const { data: orders } = await supabase
       .from('orders')
       .select('id, tracking_number')
       .eq('user_id', uid)
       .not('tracking_number', 'is', null)
+
+    // ผู้ใช้กดเมนู Orders ระหว่างรอผล → ผลนี้เก่าแล้ว ห้ามเปิดจุดแจ้งเตือนกลับมา
+    if (version !== viewedVersion.current) return
 
     if (orders && orders.length > 0) {
       // 🌟 ตรวจสอบว่า ID ออเดอร์ที่มีเลขพัสดุเหล่านี้ เคยถูกคลิกดูไปหรือยัง
@@ -89,6 +95,7 @@ export default function Navbar() {
 
   // 🌟 ฟังก์ชันจัดการเมื่อคลิกที่เมนู Orders
   const handleOrdersClick = async () => {
+    viewedVersion.current++
     setHasNewTracking(false)
     if (!userId) return
 
@@ -104,6 +111,8 @@ export default function Navbar() {
       const currentIds = orders.map(o => o.id)
       localStorage.setItem('viewed_tracking_ids', JSON.stringify(currentIds))
     }
+    // การเช็คที่เริ่มก่อนบันทึกเสร็จก็ถือว่าเก่าเช่นกัน
+    viewedVersion.current++
   }
 
   const handleSearch = (e: React.FormEvent) => {

@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AYYOOYA DIWA | STUSSY SHOP",
-  description: "Vintage Stussy and more",
+  title: "FOUFIVVEL",
+  description: "",
 };
 
 export default function RootLayout({
