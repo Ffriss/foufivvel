@@ -1,81 +1,48 @@
 'use client'
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
 const categories = [
-  {
-    name: 'All Collection',
-    slug: '', 
-    description: 'VIEW ALL ITEMS',
-    image: '/al.png' 
-  },
-  {
-    name: 'T-Shirts',
-    slug: 'tshirt',
-    description: 'ESSENTIAL TEES',
-    image: '/tshirt1.png'
-  },
-  {
-    name: 'Hoodies',
-    slug: 'hoodie',
-    description: 'STREETWEAR STYLE',
-    image: '/hoodie.png'
-  },
-  {
-    name: 'Sweaters',
-    slug: 'sweater',
-    description: 'SOFT LAYERS',
-    image: '/sweater.png'
-  }
+  { name: 'All Collection', slug: '', description: 'สินค้าทั้งหมด', image: '/al.png' },
+  { name: 'T-Shirts', slug: 'tshirt', description: 'เสื้อยืด', image: '/tshirt1.png' },
+  { name: 'Hoodies', slug: 'hoodie', description: 'ฮู้ดดี้', image: '/hoodie.png' },
+  { name: 'Sweaters', slug: 'sweater', description: 'สเวตเตอร์', image: '/sweater.png' },
 ]
 
 export default function CategoriesPage() {
   return (
-    <div className="max-w-6xl mx-auto p-6 md:p-12 font-sans bg-white min-h-screen">
-      <div className="mb-12">
-        <h1 className="text-5xl font-black uppercase leading-none tracking-tighter text-zinc-900">
-          Categories
-        </h1>
-        <p className="text-[9px] font-black text-zinc-300 mt-3 uppercase tracking-[0.3em]">
-          Vault Classification System
-        </p>
+    <div className="max-w-7xl mx-auto px-4 md:px-7 pb-20 text-ink">
+      <div className="bg-white rounded-[20px] mt-2.5 px-7 py-8 md:px-10">
+        <h1 className="text-3xl font-semibold">หมวดหมู่</h1>
+        <p className="text-sm text-mute mt-1">เลือกดูเสื้อมือสองตามประเภท</p>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-3.5">
         {categories.map((cat) => (
-          <Link 
-            key={cat.name} 
-            href={cat.slug ? `/shop?category=${cat.slug}` : '/shop'} 
-            className="group relative h-[300px] rounded-[32px] overflow-hidden bg-zinc-100 no-underline block shadow-lg hover:shadow-2xl transition-all duration-500"
+          <Link
+            key={cat.name}
+            href={cat.slug ? `/shop?category=${cat.slug}` : '/shop'}
+            className="group block bg-white rounded-2xl p-2.5 no-underline text-ink transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
           >
-            {/* Background Image */}
-            <div className="absolute inset-0 w-full h-full bg-zinc-200">
-               <img 
-                src={cat.image} 
-                
-                className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+            <div className="aspect-[4/5] rounded-xl overflow-hidden bg-canvas">
+              <img
+                src={cat.image}
                 alt={cat.name}
-                onError={(e) => { e.currentTarget.style.display = 'none' }}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
               />
             </div>
-            
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-            {/* Content */}
-            <div className="absolute inset-0 p-8 flex flex-col justify-end text-white">
-              <h2 className="text-xl font-black uppercase italic tracking-tighter mb-0.5">
-                {cat.name}
-              </h2>
-              <p className="text-[8px] font-black tracking-widest text-white/70 group-hover:text-white transition-colors uppercase">
-                {cat.description}
-              </p>
+            <div className="flex justify-between items-center px-1.5 pt-3 pb-1.5">
+              <div>
+                <h2 className="text-[15px] font-medium">{cat.name}</h2>
+                <p className="text-[13px] text-mute">{cat.description}</p>
+              </div>
+              <span className="w-9 h-9 rounded-full bg-canvas flex items-center justify-center transition-colors group-hover:bg-ink group-hover:text-white">
+                <ArrowUpRight size={18} strokeWidth={1.75} />
+              </span>
             </div>
           </Link>
         ))}
-      </div>
-
-      <div className="mt-20 text-center">
-        <p className="text-[10px] font-black text-zinc-200 uppercase tracking-[0.8em]">FOUFIVVEL DEP. 2026</p>
       </div>
     </div>
   )

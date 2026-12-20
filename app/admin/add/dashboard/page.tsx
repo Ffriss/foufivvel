@@ -82,13 +82,13 @@ export default function AdminDashboard() {
   }
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+    <div className="min-h-screen flex items-center justify-center">
       <div className="text-center font-black animate-pulse tracking-[0.4em] text-zinc-300 text-[10px]">ACCESSING VAULT...</div>
     </div>
   )
 
   return (
-    <div className="max-w-6xl mx-auto p-6 md:p-12 font-sans bg-[#F9F9F9] min-h-screen text-zinc-900">
+    <div className="max-w-6xl mx-auto p-6 md:p-12 font-sans min-h-screen text-zinc-900">
       
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">

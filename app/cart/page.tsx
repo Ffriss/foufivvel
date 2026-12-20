@@ -33,7 +33,7 @@ export default function CartPage() {
   }
 
   if (cart.length === 0) return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#F9F9F9] p-6 text-center">
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
       <div className="bg-white p-12 rounded-[50px] shadow-sm border border-zinc-50 mb-6">
         <ShoppingBag size={64} className="text-zinc-100" />
       </div>
@@ -45,7 +45,7 @@ export default function CartPage() {
   )
 
   return (
-    <div className="max-w-6xl mx-auto p-6 md:p-12 font-sans bg-[#F9F9F9] min-h-screen">
+    <div className="max-w-6xl mx-auto p-6 md:p-12 font-sans min-h-screen">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
         <div>
           <Link href="/" className="flex items-center gap-2 text-zinc-400 hover:text-black mb-6 font-black text-[10px] tracking-[0.2em] uppercase no-underline">

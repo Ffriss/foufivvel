@@ -38,13 +38,13 @@ export default function MyOrdersPage() {
   }
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+    <div className="min-h-screen flex items-center justify-center">
       <div className="text-center font-black animate-pulse tracking-[0.4em] text-zinc-300 text-[10px] uppercase">Retrieving Vault...</div>
     </div>
   )
 
   return (
-    <div className="max-w-4xl mx-auto p-6 md:p-12 font-sans bg-[#F9F9F9] min-h-screen text-zinc-900">
+    <div className="max-w-4xl mx-auto p-6 md:p-12 font-sans min-h-screen text-zinc-900">
       <div className="mb-16">
         <Link href="/" className="flex items-center gap-2 text-zinc-400 hover:text-black mb-8 font-black text-[10px] tracking-[0.2em] uppercase no-underline transition-colors italic border-none bg-transparent cursor-pointer">
           <ChevronLeft size={14} /> Back to Shop

@@ -117,7 +117,7 @@ export default function OrderManagement() {
   )
 
   return (
-    <div className="max-w-7xl mx-auto p-6 md:p-12 font-sans bg-white min-h-screen text-zinc-900">
+    <div className="max-w-7xl mx-auto p-6 md:p-12 font-sans min-h-screen text-zinc-900">
       <button onClick={() => router.back()} className="flex items-center gap-2 text-zinc-400 mb-12 font-black text-[10px] tracking-widest hover:text-black transition-colors uppercase italic border-none bg-transparent cursor-pointer"><ArrowLeft size={16} /> Go Back</button>
       
       <div className="mb-24">

@@ -5,7 +5,7 @@ import { Instagram, MapPin, Mail } from 'lucide-react'
 export default function ContactPage() {
   return (
     // ใช้ min-h-screen และ flex center เพื่อให้เนื้อหาอยู่กลางหน้าจอพอดี
-    <div className="min-h-[80vh] flex items-center justify-center px-6 py-20 font-sans bg-white">
+    <div className="min-h-[80vh] flex items-center justify-center px-6 py-20 font-sans">
       
       <div className="max-w-md w-full space-y-16 text-center md:text-left">
         

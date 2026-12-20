@@ -75,7 +75,7 @@ export default function CheckoutPage() {
   if (cart.length === 0) return <div className="p-20 text-center font-black uppercase italic text-zinc-300">No items in cart.</div>
 
   return (
-    <div className="max-w-4xl mx-auto p-6 md:p-12 font-sans bg-white min-h-screen text-zinc-900">
+    <div className="max-w-4xl mx-auto p-6 md:p-12 font-sans min-h-screen text-zinc-900">
       <Link href="/cart" className="flex items-center gap-2 text-zinc-400 mb-12 font-black text-[10px] tracking-widest no-underline hover:text-black transition-colors uppercase italic border-none bg-transparent cursor-pointer">
         <ChevronLeft size={16} /> Back to cart
       </Link>

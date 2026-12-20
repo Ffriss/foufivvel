@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation'
 import { supabase } from '../lib/supabase'
 import Link from 'next/link'
 import { ShoppingBag, ArrowLeft } from 'lucide-react'
+import ProductCard, { CATEGORY_LABELS, type Product } from '../components/ProductCard'
 
 function ShopContent() {
   const searchParams = useSearchParams()
@@ -11,7 +12,7 @@ function ShopContent() {
   const categoryFilter = searchParams.get('category') || ''
   const searchFilter = searchParams.get('search') || ''
   
-  const [products, setProducts] = useState<any[]>([])
+  const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -48,61 +49,58 @@ function ShopContent() {
     fetchProducts()
   }, [categoryFilter, searchFilter]) 
 
+  const title = searchFilter
+    ? `ค้นหา: ${searchFilter}`
+    : categoryFilter
+      ? CATEGORY_LABELS[categoryFilter] ?? categoryFilter
+      : 'สินค้าทั้งหมด'
+
   return (
-    <div className="max-w-7xl mx-auto p-6 md:p-12 font-sans min-h-screen bg-white text-zinc-900">
-      <div className="mb-12">
-        <Link href="/" className="flex items-center gap-2 text-zinc-400 hover:text-black mb-6 transition-all font-black text-[10px] tracking-[0.2em] uppercase no-underline">
-          <ArrowLeft size={14} /> Back to Home
+    <div className="max-w-7xl mx-auto px-4 md:px-7 pb-20 text-ink">
+      <div className="bg-white rounded-[20px] mt-2.5 px-7 py-8 md:px-10">
+        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-mute hover:text-ink no-underline transition-colors">
+          <ArrowLeft size={16} strokeWidth={1.75} /> กลับหน้าแรก
         </Link>
-        
-        <h1 className="text-4xl font-black uppercase italic tracking-tighter leading-none">
-          {searchFilter ? `Search :  ${searchFilter}` : categoryFilter ? categoryFilter : 'The Vault'}
-        </h1>
-        <p className="text-[10px] font-black text-zinc-300 mt-4 uppercase tracking-[0.4em]">
-          {products.length} Results Found
-        </p>
-      </div>
+        <h1 className="text-3xl font-semibold mt-4">{title}</h1>
+        <p className="text-sm text-mute mt-1">{loading ? 'กำลังโหลด...' : `${products.length} รายการ`}</p>
 
-      {loading ? (
-        <div className="py-20 text-center font-black animate-pulse text-zinc-200 tracking-[0.5em] text-xs uppercase">Searching Vault...</div>
-      ) : products.length > 0 ? (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {products.map((product) => (
-            <Link key={product.id} href={`/product/${product.id}`} className="group no-underline block">
-              <div className={`aspect-[3/4] rounded-[32px] overflow-hidden bg-zinc-50 border border-zinc-100 mb-4 relative transition-all duration-500 ${product.is_sold ? 'opacity-70' : ''}`}>
-                <img 
-                  src={Array.isArray(product.image_url) ? product.image_url[0] : product.image_url} 
-                  className={`w-full h-full object-cover group-hover:scale-110 transition duration-700 ${product.is_sold ? 'grayscale' : ''}`}
-                  alt={product.name}
-                />
-                
-                {/* 🌟 ป้ายสถานะมุมขวาบน: เปลี่ยนตาม is_sold */}
-                <div className="absolute top-4 right-4 z-10">
-                  <span className={`text-[8px] font-black px-3 py-1 rounded-full uppercase shadow-sm tracking-tighter ${
-                    product.is_sold 
-                    ? 'bg-zinc-900 text-white' 
-                    : 'bg-white/90 text-zinc-900'
-                  }`}>
-                    {product.is_sold ? 'Out of Stock' : 'In Stock'}
-                  </span>
-                </div>
-              </div>
-
-              <h3 className={`font-black text-sm uppercase group-hover:underline underline-offset-4 ${product.is_sold ? 'text-zinc-300' : 'text-zinc-900'}`}>
-                {product.name}
-              </h3>
-              
-              <p className={`font-black text-lg tracking-tighter mt-1 ${product.is_sold ? 'text-zinc-200 line-through' : 'text-zinc-900'}`}>
-                ฿ {product.price?.toLocaleString()}
-              </p>
+        <div className="flex flex-wrap gap-2 mt-6">
+          {[{ slug: '', label: 'ทั้งหมด' }, ...Object.entries(CATEGORY_LABELS).map(([slug, label]) => ({ slug, label }))].map((c) => (
+            <Link
+              key={c.slug || 'all'}
+              href={c.slug ? `/shop?category=${c.slug}` : '/shop'}
+              className={`px-3.5 py-1.5 rounded-full text-sm no-underline transition-colors ${
+                !searchFilter && categoryFilter === c.slug ? 'bg-ink text-white' : 'bg-canvas text-mute hover:text-ink'
+              }`}
+            >
+              {c.label}
             </Link>
           ))}
         </div>
+      </div>
+
+      {loading ? (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-3.5">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="bg-white rounded-2xl p-2.5">
+              <div className="aspect-[4/5] rounded-xl bg-canvas animate-pulse" />
+              <div className="h-4 w-2/3 bg-canvas rounded mt-3.5 mb-2 animate-pulse" />
+            </div>
+          ))}
+        </div>
+      ) : products.length > 0 ? (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-3.5">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
       ) : (
-        <div className="py-40 text-center bg-zinc-50 rounded-[60px] border border-dashed border-zinc-200">
-          <ShoppingBag className="mx-auto text-zinc-200 mb-4" size={48} />
-          <p className="font-black italic text-zinc-300 uppercase tracking-[0.3em] text-[10px]">No items matching "{searchFilter}"</p>
-          <Link href="/shop" className="mt-6 inline-block font-black text-[10px] tracking-widest text-zinc-900 underline uppercase">Clear Search</Link>
+        <div className="bg-white rounded-2xl py-24 mt-3.5 text-center">
+          <ShoppingBag className="mx-auto text-line mb-4" size={44} strokeWidth={1.5} />
+          <p className="text-mute">{searchFilter ? `ไม่พบสินค้าที่ตรงกับ "${searchFilter}"` : 'ยังไม่มีสินค้าในหมวดนี้'}</p>
+          <Link href="/shop" className="inline-block mt-5 px-5 py-2.5 rounded-full bg-ink text-white text-sm no-underline">
+            ดูสินค้าทั้งหมด
+          </Link>
         </div>
       )}
     </div>
@@ -111,7 +109,7 @@ function ShopContent() {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white"></div>}>
+    <Suspense fallback={<div className="min-h-screen"></div>}>
       <ShopContent />
     </Suspense>
   )
